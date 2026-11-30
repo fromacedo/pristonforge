@@ -268,7 +268,7 @@
       <h1 class="display-2 fw-bold mb-3 hero-title">PRISTON<span class="text-gradient">FORGE</span></h1>
       <div class="rpg-divider"></div>
       <p class="lead text-light mx-auto mb-5" style="max-width: 750px; font-weight: 300; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">
-        O assistente definitivo de Discord para clãs de <strong>Priston Tale</strong>. Acompanhe o nível da sua guilda, consulte Sheltoms de Aging (+1 ao +25), explore espólios épicos, convoque o clã para a Chaos Arena e domine o tempo exato de todos os Bosses.
+        O assistente definitivo de gestão e inteligência para clãs de <strong>Priston Tale</strong>. Automatize cargos de Membro, Classe e Tier, consulte Sheltoms de Aging (+1 ao +25), explore drops, convoque o clã para a Chaos Arena e domine o tempo exato de todos os Bosses.
       </p>
       
       <div class="d-flex justify-content-center gap-4 flex-wrap mb-5" data-aos="fade-up" data-aos-delay="600">
@@ -306,7 +306,7 @@
       <div class="text-center mb-5" data-aos="fade-up">
         <h2 class="fw-bold fs-1">FORJADO PARA A <span class="text-gradient">ELITE</span></h2>
         <div class="rpg-divider"></div>
-        <p class="text-secondary fs-5">Arquitetura em nuvem, base de dados robusta e proteção inteligente.</p>
+        <p class="text-secondary fs-5">Arquitetura em nuvem com cache em RAM, gestão automatizada e proteção inteligente.</p>
       </div>
 
       <div class="row g-4">
@@ -318,12 +318,12 @@
             <p class="text-secondary small mb-0">Monitoramento cirúrgico dos minutos dinâmicos (Alfa a Zeta) cruzados com a tabela oficial de Bosses da Zenit.</p>
           </div>
         </div>
-        <!-- Card 2 -->
+        <!-- Card 2 (Atualizado: Carteira + Auto-Role) -->
         <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
           <div class="glass-card">
-            <div class="feature-icon"><i class="bi bi-person-vcard"></i></div>
-            <h4 class="fw-bold text-white mb-3">Carteira Pessoal</h4>
-            <p class="text-secondary small mb-0">Vincule seu personagem uma única vez e exiba seu Nível, Classe, Rank Geral, Tier e barra de progresso visual.</p>
+            <div class="feature-icon"><i class="bi bi-person-badge-fill"></i></div>
+            <h4 class="fw-bold text-white mb-3">Carteira &amp; Auto-Role</h4>
+            <p class="text-secondary small mb-0">Valide o personagem no <code>/registrar</code> e entregue automaticamente o cargo de Membro, Classe, Tier e apelido limpo <code>[SIGLA] Nick</code>.</p>
           </div>
         </div>
         <!-- Card 3 -->
@@ -342,7 +342,7 @@
             <p class="text-secondary small mb-0">Alarmes privados (DM) 10 min antes do seu Boss favorito e convocação automática com <code>@everyone</code> às sextas antes da Chaos Arena (21h).</p>
           </div>
         </div>
-        <!-- Card 5 (Atualizado: Drops + Sheltoms de Aging) -->
+        <!-- Card 5 -->
         <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
           <div class="glass-card">
             <div class="feature-icon"><i class="bi bi-gem"></i></div>
@@ -354,8 +354,8 @@
         <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="600">
           <div class="glass-card">
             <div class="feature-icon"><i class="bi bi-shield-lock-fill"></i></div>
-            <h4 class="fw-bold text-white mb-3">Proteção Anti-Ban</h4>
-            <p class="text-secondary small mb-0">Arquitetura blindada com trava de segurança backend para Admins e leituras locais no MongoDB para evitar bloqueios.</p>
+            <h4 class="fw-bold text-white mb-3">Velocidade &amp; Anti-Ban</h4>
+            <p class="text-secondary small mb-0">Autocompletar instantâneo via cache em RAM, trava de segurança backend para Admins e requisições deduplicadas contra bloqueios.</p>
           </div>
         </div>
       </div>
@@ -383,14 +383,14 @@
             <span class="param-badge">nick: [SeuNick]</span>
             <span class="param-badge">servidor: [SeuServidor]</span>
           </div>
-          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Vincula permanentemente o seu personagem da Zenit à sua conta do Discord.</p>
+          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Vincula permanentemente o seu personagem da Zenit à sua conta do Discord (e entrega automaticamente seus cargos de Membro, Classe e Tier se o Auto-Role estiver ativo).</p>
         </div>
 
         <div class="command-card gold-border">
           <div class="mb-3">
             <span class="cmd-badge" style="color:var(--forge-gold); border-color:var(--forge-gold); background:rgba(255,215,0,0.15)">/perfil</span>
           </div>
-          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Exibe instantaneamente a sua Carteira de Aventureiro (Level, Classe, Barra de Progresso e Tier).</p>
+          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Exibe instantaneamente a sua Carteira de Aventureiro (Level, Classe, Barra de Progresso e Tier) e sincroniza seus cargos ao subir de nível.</p>
         </div>
 
         <div class="command-card gold-border">
@@ -410,7 +410,7 @@
         </div>
       </div>
 
-      <!-- Categoria 2 (Atualizada com /sheltons) -->
+      <!-- Categoria 2 -->
       <div class="mb-5" data-aos="fade-up">
         <h3 class="mb-4 d-flex align-items-center gap-3" style="color: var(--forge-primary); text-shadow: 0 0 15px rgba(255,69,0,0.3);">
           <i class="bi bi-fire fs-2"></i> 2. CAÇADA, BOSSES &amp; FORJA
@@ -437,7 +437,7 @@
             <span class="param-badge">item: [Nome]</span> 
             <span class="param-badge">monstro: [Nome]</span>
           </div>
-          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Consulta o bestiário e a enciclopédia de itens do Endgame com autocompletar inteligente.</p>
+          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Consulta o bestiário e a enciclopédia de itens do Endgame com autocompletar instantâneo.</p>
         </div>
 
         <div class="command-card">
@@ -449,7 +449,7 @@
         </div>
       </div>
 
-      <!-- Categoria 3 -->
+      <!-- Categoria 3 (Atualizada com /configautorole) -->
       <div class="mb-5" data-aos="fade-up">
         <h3 class="mb-4 d-flex align-items-center gap-3 text-info" style="text-shadow: 0 0 15px rgba(0, 180, 216, 0.3);">
           <i class="bi bi-gear-wide-connected fs-2"></i> 3. ADMINISTRAÇÃO (Líderes)
@@ -463,6 +463,16 @@
             <span class="param-badge">level_cap: [Opcional]</span>
           </div>
           <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Lança as fundações. Configura o servidor principal, canal de auto-postagem e sincroniza Bosses.</p>
+        </div>
+
+        <div class="command-card admin-border">
+          <div class="mb-3">
+            <span class="cmd-badge text-info border-info bg-info bg-opacity-10">/configautorole</span>
+            <span class="param-badge">ativo: [Sim/Não]</span>
+            <span class="param-badge">cargo_membro: [Cargo]</span>
+            <span class="param-badge">alterar_apelido: [Sim/Não]</span>
+          </div>
+          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Ativa a gestão automática de cargos! Vincula o cargo de Membro do seu clã, detecta automaticamente os cargos de <strong>11 Classes</strong> e <strong>5 Tiers</strong> no servidor e opcionalmente formata apelidos como <code>[SIGLA] Nick</code>.</p>
         </div>
 
         <div class="command-card admin-border">
@@ -490,7 +500,7 @@
 
         <div class="command-card admin-border">
           <div class="mb-3"><span class="cmd-badge text-info border-info bg-info bg-opacity-10">/status</span></div>
-          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Exibe a saúde da rede, status da Chaos Arena, ping da API do Discord e integrações ativas.</p>
+          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Exibe a saúde da rede, status do Auto-Role e Chaos Arena, cache em RAM, uptime e ping da API do Discord.</p>
         </div>
       </div>
 
