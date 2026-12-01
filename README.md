@@ -10,7 +10,7 @@
 
   <p align="center">
     O assistente definitivo de gestão e inteligência para clãs e jogadores de <strong>Priston Tale Brasil</strong>.<br>
-    Automatize cargos de Membro, Classe e Tier com fluxo em duas etapas (auditoria e confirmação), consulte Sheltoms de Aging (+1 ao +25), explore espólios épicos, convoque o clã para a Chaos Arena e domine o tempo exato de todos os Bosses.
+    Automatize cargos de Membro, Classe e Tier com fluxo em duas etapas (separadores visuais #0f0e0e e dispensa de Staff), consulte Sheltoms de Aging (+1 ao +25), explore espólios épicos, convoque o clã para a Chaos Arena e domine o tempo exato de todos os Bosses.
   </p>
 
   [![Adicionar ao Discord](https://img.shields.io/badge/➕_Adicionar_ao_Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/oauth2/authorize?client_id=1493293459514331326&permissions=8&integration_type=0&scope=bot+applications.commands)
@@ -23,7 +23,7 @@
 
 O **PristonForge** opera em nuvem com cache em memória RAM, barreira administrativa backend e proteção anti-ban para entregar agilidade e gestão completa no servidor do seu clã:
 
-* 🎭 **Gestão de Clã com Auto-Role:** Entrega automaticamente o cargo de **Membro** do seu servidor, detecta e aplica os cargos das **11 Classes** e **5 Tiers de Nível** ao usar `/registrar` ou `/perfil`, formata o apelido no padrão limpo `[SIGLA] Nick` (ex: `[PS] Nick`) e conta com fluxo seguro em **duas etapas** (`criar_cargos: Sim`) com prévia detalhada e botão de confirmação para criar os cargos ausentes.
+* 🎭 **Gestão de Clã com Auto-Role Inteligente:** Entrega automaticamente o cargo de **Membro** do seu servidor (com dispensa automática para membros que já possuem cargos de Liderança, Staff ou permissões ativas), detecta e aplica os cargos das **11 Classes** e **5 Tiers de Nível**, formata apelidos limpos como `[SIGLA] Nick` (ex: `[PS] Nick`) e conta com fluxo seguro em **duas etapas** (`criar_cargos: Sim`) com prévia detalhada e botão de confirmação para criar os cargos e **separadores visuais (#0f0e0e)** ausentes.
 * 🎯 **Radar de Bosses:** Monitoramento dos minutos dinâmicos (`Alfa` a `Zeta`) combinados com a tabela oficial de Bosses Especiais da Zenit.
 * 💎 **Guia de Aging & Sheltoms:** Consulte instantaneamente os Sheltoms necessários (Fadeo a Veritas), chance de falha, nível requerido e custo adicional de qualquer Aging do **+1 ao +25** com botões de navegação.
 * ⚔️ **Alerta Semanal da Chaos Arena:** Convocação automática toda sexta-feira com menção `@everyone` (antecedência configurável antes das 21h00), trazendo as regras oficiais dos 9 rounds e a recompensa da Caixa da Glória.
@@ -41,7 +41,7 @@ Qualquer líder ou administrador de Discord pode adicionar e ativar o **PristonF
 1. **Convide o Bot:** Clique no botão **[Adicionar ao Discord](https://discord.com/oauth2/authorize?client_id=1493293459514331326&permissions=8&integration_type=0&scope=bot+applications.commands)** e selecione o servidor do seu clã.
 2. **Configure o Radar:** No seu Discord, digite `/config`, escolha o **canal de texto** onde o bot enviará os avisos diários e selecione o seu **servidor** (`Awell`, `Migal`, `Midranda`, `Cronus` ou `Idhas`).
 3. **Popule a Base de Drops:** Digite `/configdrops` para injetar a enciclopédia oficial de itens e monstros do BPT.
-4. **Ative o Auto-Role (Opcional):** Use `/configautorole` para ligar a entrega automática de cargos, selecionar o cargo de **Membro** do clã, escolher se formata apelidos como `[SIGLA] Nick` e usar `criar_cargos: Sim` para auditar e criar cargos faltantes em duas etapas com botão de confirmação.
+4. **Ative o Auto-Role (Opcional):** Use `/configautorole` para ligar a entrega automática de cargos, selecionar o cargo de **Membro** do clã, escolher se formata apelidos como `[SIGLA] Nick` e usar `criar_cargos: Sim` para auditar e criar cargos e separadores faltantes (#0f0e0e) em duas etapas com botão de confirmação.
 5. **Agende a Chaos Arena (Opcional):** Use `/configchaos` para definir o canal e quantos minutos antes das 21h00 o bot fará a convocação com `@everyone` toda sexta-feira.
 6. **Comece a Usar:** Peça para os membros usarem `/registrar` para entrarem no Hall da Fama do clã, `/sheltons` antes de dar Aging e `/timeboss` para lançar o painel interativo!
 
@@ -52,7 +52,7 @@ Qualquer líder ou administrador de Discord pode adicionar e ativar o **PristonF
 Basta digitar `/` no chat do seu Discord e escolher o comando desejado.
 
 ### 🪪 1. O Seu Personagem e Ranking
-* **`/registrar`** `nick` `servidor`: Vincula permanentemente o seu personagem da Zenit à sua conta do Discord (e entrega automaticamente seus cargos de Membro, Classe e Tier se o Auto-Role estiver ativo).
+* **`/registrar`** `nick` `servidor`: Vincula permanentemente o seu personagem da Zenit à sua conta do Discord (e entrega automaticamente seus cargos de Membro, Classe e Tier se o Auto-Role estiver ativo — com dispensa automática de Membro para quem já possui cargos de Staff).
 * **`/perfil`**: Exibe instantaneamente a sua Carteira de Aventureiro (Level, Classe, Barra de Progresso e Tier) e sincroniza seus cargos ao subir de nível.
 * **`/topclan`**: Exibe o cobiçado **Top 10** dos jogadores de maior nível registrados no Discord do clã.
 * **`/consultar`** `nick` `servidor`: O Radar Olheiro Global. Serve para pesquisar a posição de qualquer personagem na Zenit.
@@ -70,7 +70,7 @@ Basta digitar `/` no chat do seu Discord e escolher o comando desejado.
 
 ### ⚙️ 3. Comandos da Administração (Apenas Líderes)
 * **`/config`** `canal` `servidor` `level_cap`: Estabelece a configuração do bot no servidor e sincroniza a base de Bosses.
-* **`/configautorole`** `ativo` `cargo_membro` `alterar_apelido` `criar_cargos`: Ativa ou desativa o Auto-Role, vincula o cargo oficial de Membro do clã, audita os cargos de 11 Classes e 5 Tiers, configura apelidos `[SIGLA] Nick` e, com `criar_cargos: Sim`, abre uma prévia detalhada com botão para criar cargos ausentes com permissões limpas.
+* **`/configautorole`** `ativo` `cargo_membro` `alterar_apelido` `criar_cargos`: Ativa ou desativa o Auto-Role, vincula o cargo oficial de Membro do clã (dispensado para quem já tem permissões de Staff), audita os cargos de 11 Classes, 5 Tiers e Separadores (#0f0e0e), configura apelidos `[SIGLA] Nick` e, com `criar_cargos: Sim`, abre uma prévia detalhada com botão para criar itens ausentes com permissões limpas.
 * **`/configchaos`** `canal` `antecedencia` `ativo`: Configura o canal e a antecedência (1 a 180 min antes das 21h00) do chamado semanal da **Chaos Arena** às sextas-feiras com `@everyone`.
 * **`/levelcap`** `cap`: Atualiza rapidamente o Nível Máximo do servidor para recalibrar as barras de progresso do clã.
 * **`/configdrops`**: Injeta e popula a base de dados interna do bot com o bestiário e itens originais do Priston Tale (Módulo Enciclopédia).
@@ -86,7 +86,7 @@ Você não precisa digitar comandos repetidamente! Os painéis gerados pelo **Pr
 * **`🔄 Atualizar Painel (Local)`** *(no `/topclan`)*: Atualiza a tabela do Top 10 instantaneamente com os últimos níveis registrados pelos membros.
 * **`⏰ Ver Boss da Hora`** *(no `/timeboss` e no post automático diário)*: Exibe de forma privada para você quais Bosses nascem naquela hora exata, sem poluir o chat do clã!
 * **`◀️ / ▶️ Aging Anterior e Próximo`** *(no `/sheltons`)*: Navega diretamente pelos níveis de Aging do +1 ao +25 na mesma mensagem.
-* **`🔨 Confirmar e Criar Cargos`** *(no `/configautorole`)*: Cria em lote todos os cargos de Classe e Tier ausentes no servidor sem exigir comandos extras.
+* **`🔨 Confirmar e Criar Cargos`** *(no `/configautorole`)*: Cria em lote todos os separadores (#0f0e0e), cargos de Classe e Tier ausentes no servidor sem exigir comandos extras.
 
 ---
 
