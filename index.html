@@ -199,7 +199,7 @@
     .discord-btn { background-color: #5865F2; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: default; box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
     .discord-btn-secondary { background-color: #4f545c; }
 
-    /* Tabela Premium (Efeito Hover Glow na Linha) */
+    /* Tabela Premium */
     .table-container {
       background: var(--forge-glass); backdrop-filter: blur(12px);
       border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); overflow: hidden;
@@ -268,7 +268,7 @@
       <h1 class="display-2 fw-bold mb-3 hero-title">PRISTON<span class="text-gradient">FORGE</span></h1>
       <div class="rpg-divider"></div>
       <p class="lead text-light mx-auto mb-5" style="max-width: 750px; font-weight: 300; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">
-        O assistente definitivo de gestão e inteligência para clãs de <strong>Priston Tale</strong>. Automatize cargos de Membro, Classe e Tier com fluxo em duas etapas (auditoria e confirmação), consulte Sheltoms de Aging (+1 ao +25), explore drops, convoque o clã para a Chaos Arena e domine o tempo exato de todos os Bosses.
+        O assistente definitivo de gestão e inteligência para clãs de <strong>Priston Tale</strong>. Automatize cargos de Membro, Classe e Tier com fluxo em duas etapas (separadores visuais #0f0e0e e dispensa de Staff), consulte Sheltoms (+1 ao +25), explore drops, convoque o clã para a Chaos Arena e domine o tempo exato de todos os Bosses.
       </p>
       
       <div class="d-flex justify-content-center gap-4 flex-wrap mb-5" data-aos="fade-up" data-aos-delay="600">
@@ -300,7 +300,7 @@
     </div>
   </section>
 
-  <!-- Seção de Recursos (6 Painéis Simétricos) -->
+  <!-- Seção de Recursos -->
   <section id="recursos" class="py-5" style="position: relative; z-index: 2;">
     <div class="container py-5">
       <div class="text-center mb-5" data-aos="fade-up">
@@ -310,7 +310,6 @@
       </div>
 
       <div class="row g-4">
-        <!-- Card 1 -->
         <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
           <div class="glass-card">
             <div class="feature-icon"><i class="bi bi-crosshair"></i></div>
@@ -318,15 +317,13 @@
             <p class="text-secondary small mb-0">Monitoramento cirúrgico dos minutos dinâmicos (Alfa a Zeta) cruzados com a tabela oficial de Bosses da Zenit.</p>
           </div>
         </div>
-        <!-- Card 2 -->
         <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
           <div class="glass-card">
             <div class="feature-icon"><i class="bi bi-person-badge-fill"></i></div>
             <h4 class="fw-bold text-white mb-3">Carteira &amp; Auto-Role</h4>
-            <p class="text-secondary small mb-0">Valide o personagem no <code>/registrar</code> e entregue automaticamente o cargo de Membro, Classe, Tier e apelido limpo <code>[SIGLA] Nick</code> — com fluxo seguro em 2 etapas.</p>
+            <p class="text-secondary small mb-0">Valide o personagem no <code>/registrar</code> e entregue automaticamente o cargo de Membro, Classe, Tier e apelido limpo <code>[SIGLA] Nick</code> — com separadores e dispensa inteligente de Staff.</p>
           </div>
         </div>
-        <!-- Card 3 -->
         <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
           <div class="glass-card">
             <div class="feature-icon"><i class="bi bi-trophy"></i></div>
@@ -334,7 +331,6 @@
             <p class="text-secondary small mb-0">Crie competitividade saudável! Ranking interno automático com o Top 10 dos membros mais fortes do clã.</p>
           </div>
         </div>
-        <!-- Card 4 -->
         <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
           <div class="glass-card">
             <div class="feature-icon"><i class="bi bi-bell-fill"></i></div>
@@ -342,7 +338,6 @@
             <p class="text-secondary small mb-0">Alarmes privados (DM) 10 min antes do seu Boss favorito e convocação automática com <code>@everyone</code> às sextas antes da Chaos Arena (21h).</p>
           </div>
         </div>
-        <!-- Card 5 -->
         <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
           <div class="glass-card">
             <div class="feature-icon"><i class="bi bi-gem"></i></div>
@@ -350,7 +345,6 @@
             <p class="text-secondary small mb-0">Enciclopédia de drops do Endgame (Abissais e Verthex) e tabela interativa de Sheltoms necessários do Aging +1 ao +25.</p>
           </div>
         </div>
-        <!-- Card 6 -->
         <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="600">
           <div class="glass-card">
             <div class="feature-icon"><i class="bi bi-shield-lock-fill"></i></div>
@@ -383,7 +377,7 @@
             <span class="param-badge">nick: [SeuNick]</span>
             <span class="param-badge">servidor: [SeuServidor]</span>
           </div>
-          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Vincula permanentemente o seu personagem da Zenit à sua conta do Discord (e entrega automaticamente seus cargos de Membro, Classe e Tier se o Auto-Role estiver ativo).</p>
+          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Vincula permanentemente o seu personagem da Zenit à sua conta do Discord (e entrega automaticamente seus cargos de Membro, Classe e Tier se o Auto-Role estiver ativo — dispensando o cargo de Membro para quem já possui permissões de Staff).</p>
         </div>
 
         <div class="command-card gold-border">
@@ -473,7 +467,7 @@
             <span class="param-badge">alterar_apelido: [Sim/Não]</span>
             <span class="param-badge">criar_cargos: [Sim/Não]</span>
           </div>
-          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Ativa a gestão automática de cargos! Vincula o cargo de Membro do seu clã, audita os cargos de <strong>11 Classes</strong> e <strong>5 Tiers</strong>, formata apelidos limpos como <code>[SIGLA] Nick</code> e, se você escolher <code>criar_cargos: Sim</code>, abre um fluxo seguro em duas etapas com prévia detalhada e botão de confirmação para criar os cargos faltantes.</p>
+          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Ativa a gestão automática de cargos! Vincula o cargo de Membro do seu clã (com dispensa inteligente para quem possui cargos de Staff), audita os cargos de <strong>11 Classes</strong>, <strong>5 Tiers</strong> e <strong>Separadores (#0f0e0e)</strong>, formata apelidos limpos como <code>[SIGLA] Nick</code> e, com <code>criar_cargos: Sim</code>, abre uma prévia detalhada com botão para criar cargos ausentes com permissões limpas.</p>
         </div>
 
         <div class="command-card admin-border">
@@ -569,6 +563,36 @@
               <td class="px-4"><span class="badge bg-secondary fs-6">115</span></td>
               <td class="px-4 text-light">Covil do Kelvezu</td>
               <td class="px-4"><code class="bg-black text-warning p-2 rounded border border-secondary border-opacity-25">01, 07, 13, 19</code></td>
+            </tr>
+            <tr>
+              <td class="fw-bold text-warning px-4 py-3">Mokova</td>
+              <td class="px-4"><span class="badge bg-secondary fs-6">120</span></td>
+              <td class="px-4 text-light">Templo Perdido</td>
+              <td class="px-4"><code class="bg-black text-warning p-2 rounded border border-secondary border-opacity-25">02, 08, 14, 20</code></td>
+            </tr>
+            <tr>
+              <td class="fw-bold text-warning px-4 py-3">Shy</td>
+              <td class="px-4"><span class="badge bg-secondary fs-6">125</span></td>
+              <td class="px-4 text-light">Torre Sem Fim - 3º Andar</td>
+              <td class="px-4"><code class="bg-black text-warning p-2 rounded border border-secondary border-opacity-25">07, 15, 23</code></td>
+            </tr>
+            <tr>
+              <td class="fw-bold text-warning px-4 py-3">Tulla</td>
+              <td class="px-4"><span class="badge bg-secondary fs-6">130</span></td>
+              <td class="px-4 text-light">Mina de Gelo - 1º Andar</td>
+              <td class="px-4"><code class="bg-black text-warning p-2 rounded border border-secondary border-opacity-25">04, 12, 20</code></td>
+            </tr>
+            <tr>
+              <td class="fw-bold text-warning px-4 py-3">Draxos</td>
+              <td class="px-4"><span class="badge bg-secondary fs-6">135</span></td>
+              <td class="px-4 text-light">Laboratório Secreto</td>
+              <td class="px-4"><code class="bg-black text-warning p-2 rounded border border-secondary border-opacity-25">09, 19</code></td>
+            </tr>
+            <tr>
+              <td class="fw-bold text-warning px-4 py-3">Greedy</td>
+              <td class="px-4"><span class="badge bg-secondary fs-6">140</span></td>
+              <td class="px-4 text-light">Arma Antiga</td>
+              <td class="px-4"><code class="bg-black text-warning p-2 rounded border border-secondary border-opacity-25">10, 21</code></td>
             </tr>
             <tr>
               <td class="fw-bold text-warning px-4 py-3">Espectro do Midranda</td>
