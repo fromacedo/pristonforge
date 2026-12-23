@@ -1,718 +1,222 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR" data-bs-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="author" content="fromacedo">
-  <title>PristonForge | O Assistente de Elite para Priston Tale</title>
-  <link rel="icon" type="image/jpg" href="./logo.jpg">
-  
-  <!-- Bootstrap 5.3 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <!-- AOS Animation CSS -->
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="fromacedo">
+<meta name="description" content="Priston Forge 4.1.2 — gestão de clãs, inteligência de jogo, radar de Bosses, relíquias e enciclopédia para Priston Tale Brasil.">
+<meta name="theme-color" content="#090a0d">
+<title>Priston Forge 4.1.2 | Gestão e inteligência para Priston Tale</title>
+<link rel="icon" type="image/jpeg" href="./logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+:root{--bg:#07080a;--panel:#11141b;--panel2:#171b24;--line:rgba(255,69,0,.20);--orange:#ff4500;--gold:#ffd700;--muted:#a5adbb;--blue:#5865f2;--forge-glass:rgba(20,23,31,.48)}
+*{scroll-margin-top:88px}html{scroll-behavior:smooth}body{background:var(--bg);color:#edf0f5;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% -10%,rgba(255,69,0,.18),transparent 48%),radial-gradient(ellipse at 100% 50%,rgba(255,140,0,.055),transparent 35%),#07080a}
+#forge-particles{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:.82}
+body>*:not(#forge-particles){position:relative;z-index:1}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#07080a}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ff4500,#ffd700);border-radius:10px}::-webkit-scrollbar-thumb:hover{background:#ffd700}
+h1,h2,h3,.brand{font-family:Cinzel,serif}.text-muted{color:var(--muted)!important}.text-orange{color:var(--orange)}.text-gold{color:var(--gold)}
+.navbar{background:rgba(8,9,12,.84);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.navbar-brand img{width:42px;height:42px;object-fit:cover;border-radius:50%;border:1px solid var(--gold)}
+.nav-link{color:#d9deea!important;font-size:.92rem}.nav-link:hover{color:var(--gold)!important}
+.btn-forge{background:linear-gradient(135deg,#ff6b2c,#c9340b);color:white;border:1px solid rgba(255,200,87,.35);font-weight:800;border-radius:12px;padding:.85rem 1.25rem;box-shadow:0 10px 28px rgba(255,80,20,.18)}.btn-forge:hover{color:white;transform:translateY(-2px);filter:brightness(1.12)}
 
-  <style>
-    :root {
-      --forge-primary: #FF4500;
-      --forge-secondary: #FF8C00;
-      --forge-gold: #FFD700;
-      --discord-blurple: #5865F2;
-      --forge-bg: #07080a;
-      --forge-glass: rgba(20, 23, 31, 0.45);
-      --forge-border: rgba(255, 69, 0, 0.2);
-    }
+/* Botões originais do Priston Forge: Discord azul + Forja laranja/dourada */
+.btn-discord{background:linear-gradient(135deg,#5865f2,#4752c4);color:#fff;border:1px solid rgba(255,255,255,.1);font-weight:600;padding:12px 30px;border-radius:10px;box-shadow:0 4px 15px rgba(88,101,242,.4);transition:all .3s ease}
+.btn-discord:hover{background:linear-gradient(135deg,#6875f5,#5865f2);color:#fff;transform:translateY(-3px);box-shadow:0 10px 25px rgba(88,101,242,.7)}
+.btn-forge{background:linear-gradient(135deg,#ff4500,#d63600);color:#fff;border:1px solid rgba(255,215,0,.3);font-weight:600;padding:12px 30px;border-radius:10px;box-shadow:0 4px 15px rgba(255,69,0,.4);transition:all .3s ease}
+.btn-forge:hover{background:linear-gradient(135deg,#ff6b33,#ffd700);color:#111;transform:translateY(-3px);box-shadow:0 10px 25px rgba(255,215,0,.6)}
+.btn-ghost{border:1px solid var(--line);color:#e9edf5;border-radius:12px;padding:.85rem 1.25rem}.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
 
-    /* Scrollbar de Lava */
-    ::-webkit-scrollbar { width: 10px; }
-    ::-webkit-scrollbar-track { background: var(--forge-bg); }
-    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--forge-primary), var(--forge-gold)); border-radius: 10px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--forge-gold); }
-
-    body {
-      background-color: var(--forge-bg);
-      color: #e2e8f0;
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-      scroll-behavior: smooth;
-    }
-
-    /* Canvas das Fagulhas no Fundo */
-    #forge-particles {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100vw; height: 100vh;
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    h1, h2, h3, .brand-font { font-family: 'Cinzel', serif; }
-
-    /* Divisória Brilhante */
-    .rpg-divider {
-      height: 2px; width: 120px;
-      background: linear-gradient(90deg, transparent, var(--forge-primary), transparent);
-      margin: 0 auto 30px auto;
-      box-shadow: 0 0 10px var(--forge-primary);
-    }
-
-    /* Navbar Glassmorphism */
-    .navbar {
-      background: rgba(7, 8, 10, 0.7);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--forge-border);
-    }
-
-    /* Hero Section com Glow animado no texto */
-    .hero-section {
-      position: relative;
-      padding: 140px 0 80px;
-      background: radial-gradient(circle at 50% 0%, rgba(255, 69, 0, 0.15), transparent 60%);
-    }
-
-    @keyframes titleGlow {
-      0% { text-shadow: 0 0 10px rgba(255,69,0,0.5); }
-      50% { text-shadow: 0 0 30px rgba(255,215,0,0.8), 0 0 10px rgba(255,69,0,0.5); }
-      100% { text-shadow: 0 0 10px rgba(255,69,0,0.5); }
-    }
-    .hero-title { animation: titleGlow 4s infinite alternate; }
-
-    /* Avatar Pulsante */
-    @keyframes forgePulse {
-      0% { box-shadow: 0 0 20px rgba(255, 69, 0, 0.6); }
-      50% { box-shadow: 0 0 50px rgba(255, 140, 0, 0.9), 0 0 20px rgba(255, 215, 0, 0.5); }
-      100% { box-shadow: 0 0 20px rgba(255, 69, 0, 0.6); }
-    }
-    .bot-avatar {
-      width: 170px; height: 170px;
-      border-radius: 50%;
-      border: 3px solid var(--forge-gold);
-      animation: forgePulse 3s infinite ease-in-out;
-      transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      object-fit: cover;
-    }
-    .bot-avatar:hover { transform: scale(1.1) rotate(5deg); }
-
-    .text-gradient {
-      background: linear-gradient(90deg, #FF4500, #FFD700);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* Botões Premium */
-    .btn-discord {
-      background: linear-gradient(135deg, var(--discord-blurple), #4752c4);
-      color: #fff; border: 1px solid rgba(255,255,255,0.1); font-weight: 600; padding: 12px 30px; border-radius: 10px;
-      box-shadow: 0 4px 15px rgba(88, 101, 242, 0.4); transition: all 0.3s ease;
-    }
-    .btn-discord:hover {
-      background: linear-gradient(135deg, #6875f5, var(--discord-blurple));
-      color: #fff; transform: translateY(-3px); box-shadow: 0 10px 25px rgba(88, 101, 242, 0.7);
-    }
-
-    .btn-forge {
-      background: linear-gradient(135deg, var(--forge-primary), #d63600);
-      color: #fff; border: 1px solid rgba(255,215,0,0.3); font-weight: 600; padding: 12px 30px; border-radius: 10px;
-      box-shadow: 0 4px 15px rgba(255, 69, 0, 0.4); transition: all 0.3s ease;
-    }
-    .btn-forge:hover {
-      background: linear-gradient(135deg, #ff6b33, var(--forge-gold));
-      color: #111; transform: translateY(-3px); box-shadow: 0 10px 25px rgba(255, 215, 0, 0.6);
-    }
-
-    /* Banner de Estatísticas Glassmorphism */
-    .stats-banner {
-      background: var(--forge-glass);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--forge-border);
-      border-radius: 16px; padding: 25px 0; margin-top: 50px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    }
-    .stat-item h3 { color: var(--forge-gold); font-weight: 800; font-size: 2.2rem; text-shadow: 0 0 15px rgba(255,215,0,0.4); }
-    .stat-item p { color: #a0aec0; margin-bottom: 0; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 600;}
-
-    /* Cards em Vidro que "Acendem" */
-    .glass-card {
-      background: var(--forge-glass);
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 16px; padding: 32px 24px; height: 100%;
-      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-      position: relative; overflow: hidden;
-    }
-    .glass-card::after {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 100%;
-      background: radial-gradient(circle at top right, rgba(255,69,0,0.1), transparent 50%);
-      opacity: 0; transition: opacity 0.4s; pointer-events: none;
-    }
-    .glass-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 69, 0, 0.3);
-      border-color: var(--forge-gold);
-    }
-    .glass-card:hover::after { opacity: 1; }
-
-    .feature-icon {
-      width: 65px; height: 65px; border-radius: 16px;
-      background: linear-gradient(135deg, rgba(255, 69, 0, 0.2), rgba(255, 215, 0, 0.1));
-      color: var(--forge-gold); display: flex; align-items: center; justify-content: center;
-      font-size: 2rem; margin-bottom: 24px; border: 1px solid var(--forge-border);
-      box-shadow: 0 0 15px rgba(255,69,0,0.2) inset;
-    }
-
-    /* Comandos do Manual */
-    .command-card {
-      background: rgba(15, 18, 25, 0.7); backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.05); border-left: 4px solid var(--forge-primary);
-      border-radius: 12px; padding: 25px; margin-bottom: 24px; transition: all 0.3s ease;
-    }
-    .command-card:hover {
-      background: rgba(25, 30, 42, 0.9); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); transform: translateX(10px);
-    }
-    .command-card.gold-border { border-left-color: var(--forge-gold); }
-    .command-card.admin-border { border-left-color: #00b4d8; }
-
-    .cmd-badge {
-      background: linear-gradient(90deg, rgba(255, 69, 0, 0.2), rgba(255,69,0,0));
-      color: #ff9b70; border: 1px solid var(--forge-border); font-family: monospace;
-      font-size: 1.05rem; padding: 6px 12px; border-radius: 8px; font-weight: 700;
-    }
-    .param-badge {
-      background-color: rgba(0,0,0,0.5); color: #cbd5e1; font-family: monospace; font-size: 0.85rem;
-      padding: 5px 10px; border-radius: 6px; margin-left: 8px; border: 1px solid rgba(255,255,255,0.1);
-      display: inline-block; margin-top: 4px;
-    }
-
-    /* Dica de Ouro Glow */
-    .golden-tip {
-      background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 69, 0, 0.05));
-      border: 1px solid rgba(255, 215, 0, 0.5); border-radius: 20px; padding: 35px;
-      position: relative; overflow: hidden; box-shadow: 0 0 30px rgba(255,215,0,0.1);
-    }
-    .golden-tip::before { content: '✨'; position: absolute; top: -20px; right: 10px; font-size: 6rem; opacity: 0.05; }
-    
-    .discord-btn { background-color: #5865F2; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: default; box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
-    .discord-btn-secondary { background-color: #4f545c; }
-
-    /* Tabela Premium */
-    .table-container {
-      background: var(--forge-glass); backdrop-filter: blur(12px);
-      border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-    }
-    .table-dark { --bs-table-bg: transparent; margin-bottom: 0; }
-    .table-dark th { border-bottom: 1px solid var(--forge-primary); color: var(--forge-gold); text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;}
-    .table-dark td { border-bottom: 1px solid rgba(255,255,255,0.05); transition: background 0.3s, color 0.3s; }
-    .table-hover tbody tr { transition: transform 0.2s ease; }
-    .table-hover tbody tr:hover { transform: scale(1.01); background: linear-gradient(90deg, rgba(255,69,0,0.15), transparent) !important; }
-    .table-hover tbody tr:hover td { color: #fff; text-shadow: 0 0 8px rgba(255,255,255,0.5); }
-
-    .cta-box {
-      background: radial-gradient(circle at right bottom, rgba(88, 101, 242, 0.25), transparent), var(--forge-glass);
-      backdrop-filter: blur(15px); border: 1px solid var(--forge-gold); border-radius: 24px;
-      padding: 60px 40px; box-shadow: 0 0 40px rgba(255,215,0,0.15);
-    }
-
-    footer { background-color: #030405; border-top: 1px solid var(--forge-border); padding: 60px 0 40px; position: relative; z-index: 1;}
-  </style>
+.hero{padding:140px 0 80px;position:relative;text-align:center}.eyebrow{display:inline-flex;gap:.55rem;align-items:center;border:1px solid rgba(255,200,87,.25);background:rgba(255,200,87,.07);color:var(--gold);padding:.45rem .85rem;border-radius:999px;font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.hero-logo{width:170px;height:170px;object-fit:cover;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 20px rgba(255,69,0,.6);animation:forgePulse 3s infinite ease-in-out;transition:transform .5s cubic-bezier(.175,.885,.32,1.275);margin-bottom:1.5rem}
+.hero-logo:hover{transform:scale(1.1) rotate(5deg)}
+@keyframes forgePulse{0%,100%{box-shadow:0 0 20px rgba(255,69,0,.6),0 0 0 5px rgba(255,69,0,.04)}50%{box-shadow:0 0 50px rgba(255,140,0,.9),0 0 20px rgba(255,215,0,.5),0 0 0 12px rgba(255,215,0,.04)}}
+@keyframes titleGlow{0%,100%{filter:drop-shadow(0 0 8px rgba(255,69,0,.42))}50%{filter:drop-shadow(0 0 24px rgba(255,215,0,.62))}}
+.hero h1{animation:titleGlow 4s infinite alternate}
+.rpg-divider{height:2px;width:120px;background:linear-gradient(90deg,transparent,var(--orange),var(--gold),transparent);margin:0 auto 30px;box-shadow:0 0 12px var(--orange);opacity:.9}
+.hero h1{font-size:clamp(2.7rem,7vw,5.8rem);font-weight:800;letter-spacing:.025em;line-height:1.02;margin:1.25rem 0}.gradient{background:linear-gradient(90deg,#fff 10%,#ffc857 48%,#ff5a1f 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:780px;margin:0 auto 2rem;color:#b8c0ce;font-size:1.1rem;line-height:1.8}
+.stat-wrap{max-width:850px;margin:4rem auto 0;padding:1.3rem;border:1px solid var(--line);border-radius:18px;background:rgba(17,20,27,.7);backdrop-filter:blur(12px)}
+.stat strong{display:block;font-size:1.8rem;color:var(--gold);font-weight:800;text-shadow:0 0 15px rgba(255,215,0,.4)}.stat span{font-size:.72rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.stat-wrap{background:var(--forge-glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.section{padding:88px 0}.section-kicker{color:var(--orange);font-size:.75rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.section-title{font-weight:800;font-size:clamp(2rem,4vw,3.1rem);margin:.6rem 0 1rem}.section-intro{max-width:720px;color:var(--muted);line-height:1.8}
+.card-forge{height:100%;background:var(--forge-glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.055);border-radius:18px;padding:1.6rem;transition:all .4s cubic-bezier(.25,.8,.25,1);position:relative;overflow:hidden}
+.card-forge:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at top right,rgba(255,69,0,.14),transparent 52%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card-forge>*{position:relative;z-index:1}
+.card-forge:hover{transform:translateY(-9px);border-color:var(--gold);box-shadow:0 20px 40px rgba(0,0,0,.8),0 0 22px rgba(255,69,0,.28)}
+.card-forge:hover:after{opacity:1}
+.icon-box{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(255,90,31,.12);border:1px solid rgba(255,90,31,.2);color:var(--gold);font-size:1.35rem;margin-bottom:1rem}
+.card-forge h3{font-family:Inter,sans-serif;font-size:1.08rem;font-weight:800}.card-forge p{color:var(--muted);font-size:.92rem;line-height:1.7;margin:0}
+.command-toolbar{display:flex;gap:.75rem;flex-wrap:wrap;margin:2rem 0 1.2rem}.command-toolbar input,.command-toolbar select{background:#11141b;border:1px solid var(--line);color:#fff;border-radius:10px;padding:.75rem 1rem}
+.command-item{background:rgba(15,18,25,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.055);border-left:4px solid var(--orange);border-radius:12px;padding:1rem 1.1rem;height:100%;transition:all .3s ease}
+.command-item:hover{background:rgba(25,30,42,.92);box-shadow:0 10px 25px rgba(0,0,0,.5),0 0 15px rgba(255,69,0,.12);transform:translateX(6px)}
+.command-item.admin{border-left-color:var(--blue)}.command-item .cmd{font-family:ui-monospace,Consolas,monospace;color:#ffb18e;font-weight:800;font-size:.95rem}.command-item p{font-size:.85rem;color:var(--muted);margin:.45rem 0 0;line-height:1.6}
+.tag{display:inline-block;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:#aeb8ca;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:6px;padding:.25rem .45rem;margin-top:.65rem}
+.table-shell{border:1px solid rgba(255,255,255,.1);border-radius:20px;overflow:hidden;background:var(--forge-glass);backdrop-filter:blur(12px);box-shadow:0 20px 40px rgba(0,0,0,.55)}.table{margin:0;color:#e9edf5;--bs-table-bg:transparent;--bs-table-color:#e9edf5;--bs-table-border-color:rgba(255,255,255,.07)}.table thead th{color:var(--gold);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;background:rgba(23,27,36,.82);padding:1rem;border-bottom:1px solid var(--orange)}
+.table tbody tr{transition:background .25s,transform .2s}
+.table tbody tr:hover{background:linear-gradient(90deg,rgba(255,69,0,.14),transparent)!important}
+.table tbody tr:hover td{text-shadow:0 0 8px rgba(255,255,255,.28)}.table td{padding:.9rem;vertical-align:middle;font-size:.88rem}
+.pill{display:inline-flex;border:1px solid rgba(255,200,87,.25);background:rgba(255,200,87,.07);color:var(--gold);border-radius:99px;padding:.25rem .6rem;font-size:.72rem;font-weight:700}
+.callout{border:1px solid rgba(255,200,87,.25);border-radius:18px;background:linear-gradient(120deg,rgba(255,90,31,.10),rgba(255,200,87,.04));padding:1.5rem}
+.step{display:flex;gap:1rem;align-items:flex-start}.step-num{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,90,31,.14);color:var(--gold);font-weight:800}
+footer{border-top:1px solid var(--line);background:#060709;padding:3rem 0;color:var(--muted)}footer a{color:#e5eaf3;text-decoration:none}footer a:hover{color:var(--gold)}
+@media(max-width:767px){.hero{padding:120px 0 65px}.section{padding:65px 0}.stat{padding:.7rem 0}.hero p.lead{font-size:1rem}.table td,.table th{white-space:nowrap}}
+</style>
 </head>
-<body>
+<body><canvas id="forge-particles" aria-hidden="true"></canvas>
+<nav class="navbar navbar-expand-lg fixed-top">
+ <div class="container">
+  <a class="navbar-brand d-flex align-items-center gap-3 text-white brand fw-bold" href="#inicio"><img src="./logo.jpg" alt="Priston Forge"><span>PRISTON<span class="text-orange">FORGE</span></span></a>
+  <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-label="Abrir menu"><i class="bi bi-list text-light fs-2"></i></button>
+  <div class="collapse navbar-collapse" id="navMain">
+   <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3 py-3 py-lg-0">
+    <li class="nav-item"><a class="nav-link" href="#recursos">Recursos</a></li><li class="nav-item"><a class="nav-link" href="#comandos">Comandos</a></li><li class="nav-item"><a class="nav-link" href="#bosses">Bosses</a></li><li class="nav-item"><a class="nav-link" href="#reliquias">Relíquias</a></li><li class="nav-item"><a class="nav-link" href="#instalacao">Instalação</a></li>
+    <li class="nav-item"><a class="btn btn-outline-secondary btn-sm px-4 rounded-pill" href="https://github.com/fromacedo/pristonforge" target="_blank" rel="noopener"><i class="bi bi-github me-1"></i> Código</a></li>
+    <li class="nav-item"><a class="btn btn-discord btn-sm px-4 py-2 rounded-pill" href="https://discord.com/oauth2/authorize?client_id=1493293459514331326&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener"><i class="bi bi-discord me-1"></i> Adicionar ao Discord</a></li>
+   </ul>
+  </div>
+ </div>
+</nav>
 
-  <!-- Canvas das Partículas de Fogo -->
-  <canvas id="forge-particles"></canvas>
+<header class="hero" id="inicio">
+ <div class="container">
+  <img class="hero-logo" src="./logo.jpg" alt="Símbolo do Priston Forge">
+  <div><span class="eyebrow"><i class="bi bi-hammer"></i> Atualizado para a versão 4.1.2</span></div>
+  <h1><span class="gradient">PRISTON FORGE</span></h1>
+  <div class="rpg-divider"></div>
+  <p class="lead">Mais que um bot: o centro de gestão, inteligência e conhecimento do seu clã no Priston Tale Brasil. Monitore Bosses, gerencie personagens, explore relíquias e consulte a enciclopédia do jogo diretamente no Discord.</p>
+  <div class="d-flex flex-wrap justify-content-center gap-3"><a class="btn btn-discord btn-lg px-5 py-3 rounded-pill" href="https://discord.com/oauth2/authorize?client_id=1493293459514331326&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener"><i class="bi bi-discord me-2"></i>Invocar Priston Forge</a><a class="btn btn-forge btn-lg px-5 py-3 rounded-pill" href="#comandos"><i class="bi bi-journal-text me-2"></i>Explorar comandos</a></div>
+  <div class="stat-wrap"><div class="row g-3 text-center">
+   <div class="col-6 col-md-3 stat"><strong>4.1.2</strong><span>Versão documentada</span></div>
+   <div class="col-6 col-md-3 stat"><strong>22</strong><span>Comandos Slash</span></div>
+   <div class="col-6 col-md-3 stat"><strong>15</strong><span>Bosses no catálogo-base</span></div>
+   <div class="col-6 col-md-3 stat"><strong>+1 a +25</strong><span>Forja de Aging</span></div>
+  </div></div>
+  <p class="small text-muted mt-3 mb-0">Desenvolvido por <strong class="text-light">fromacedo</strong> · Node.js · Discord.js · MongoDB</p>
+ </div>
+</header>
 
-  <!-- Barra de Navegação -->
-  <nav class="navbar navbar-expand-lg sticky-top shadow-lg" data-aos="fade-down" data-aos-duration="800">
-    <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-3 brand-font fw-bold text-white" href="#">
-        <img src="./logo.jpg" alt="Logo" width="42" height="42" class="rounded-circle border border-warning shadow">
-        PRISTON<span class="text-gradient">FORGE</span>
-      </a>
-      <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-        <ul class="navbar-nav gap-4 align-items-center mt-3 mt-lg-0">
-          <li class="nav-item"><a class="nav-link text-light fw-semibold" href="#recursos">Recursos</a></li>
-          <li class="nav-item"><a class="nav-link text-light fw-semibold" href="#manual">Manual de Comandos</a></li>
-          <li class="nav-item"><a class="nav-link text-light fw-semibold" href="#bosses">Base de Dados</a></li>
-          <li class="nav-item">
-            <a class="btn btn-outline-secondary btn-sm px-4 rounded-pill" href="https://github.com/fromacedo/pristonforge" target="_blank">
-              <i class="bi bi-github me-1"></i> Repositório
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="btn btn-discord btn-sm px-4 py-2 rounded-pill" href="https://discord.com/oauth2/authorize?client_id=1493293459514331326&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank">
-              <i class="bi bi-discord me-1"></i> Instalar Bot
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+<main>
+<section class="section" id="recursos"><div class="container">
+ <div class="text-center mb-5"><div class="section-kicker">O arsenal da forja</div><h2 class="section-title">Inteligência para cada etapa da jornada</h2><div class="rpg-divider"></div><p class="section-intro mx-auto">Ferramentas conectadas para transformar o Discord do clã em um centro de operações: do personagem individual à administração da comunidade.</p></div>
+ <div class="row g-3">
+  <div class="col-md-6 col-lg-4"><article class="card-forge"><div class="icon-box"><i class="bi bi-radar"></i></div><h3>Radar e inteligência de Bosses</h3><p>Consulte o Boss da hora, acompanhe horários por subservidor, configure alertas pessoais e mantenha o catálogo de Bosses atualizado a partir do pipeline de informações.</p></article></div>
+  <div class="col-md-6 col-lg-4"><article class="card-forge"><div class="icon-box"><i class="bi bi-gem"></i></div><h3>Sistema de Relíquias</h3><p>Consulte relíquias, receba recomendações conforme modalidade e classe e monte combinações voltadas ao confronto com Bosses.</p></article></div>
+  <div class="col-md-6 col-lg-4"><article class="card-forge"><div class="icon-box"><i class="bi bi-people"></i></div><h3>Personagens e clãs</h3><p>Vincule personagens, consulte carteiras de aventureiro, acompanhe ranking e disponibilize estatísticas administrativas dos membros registrados.</p></article></div>
+  <div class="col-md-6 col-lg-4"><article class="card-forge"><div class="icon-box"><i class="bi bi-book-half"></i></div><h3>Enciclopédia do BPT</h3><p>Pesquise itens, monstros, drops, localizações e requisitos de Aging em uma interface integrada ao Discord, com preenchimento automático quando disponível.</p></article></div>
+  <div class="col-md-6 col-lg-4"><article class="card-forge"><div class="icon-box"><i class="bi bi-shield-check"></i></div><h3>Administração do servidor</h3><p>Configure canais, servidor de jogo, limite de nível, Auto-Role, avisos da Chaos Arena e atualizações da base de conhecimento com fluxo de prévia e confirmação.</p></article></div>
+  <div class="col-md-6 col-lg-4"><article class="card-forge"><div class="icon-box"><i class="bi bi-activity"></i></div><h3>Monitoramento e diagnóstico</h3><p>Consulte a saúde do bot e o status dos subservidores do jogo. Recursos de diagnóstico ajudam administradores a acompanhar a operação.</p></article></div>
+ </div>
+</div></section>
 
-  <!-- Hero Section -->
-  <section class="hero-section text-center">
-    <div class="container" data-aos="zoom-in" data-aos-duration="1200">
-      <img src="./logo.jpg" alt="PristonForge Avatar" class="bot-avatar mb-4">
-      <div class="mb-4" data-aos="fade-up" data-aos-delay="300">
-        <span class="badge rounded-pill bg-dark text-warning border border-warning px-4 py-2 fs-6 shadow-lg">
-          <i class="bi bi-shield-check me-2"></i> Sincronizado com a Wiki Oficial BPT
-        </span>
-      </div>
-      <h1 class="display-2 fw-bold mb-3 hero-title">PRISTON<span class="text-gradient">FORGE</span></h1>
-      <div class="rpg-divider"></div>
-      <p class="lead text-light mx-auto mb-5" style="max-width: 750px; font-weight: 300; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">
-        O assistente definitivo de gestão e inteligência para clãs de <strong>Priston Tale</strong>. Automatize cargos de Membro, Classe e Tier com fluxo em duas etapas (separadores visuais #0f0e0e e dispensa de Staff), consulte Sheltoms (+1 ao +25), explore drops, convoque o clã para a Chaos Arena e domine o tempo exato de todos os Bosses.
-      </p>
-      
-      <div class="d-flex justify-content-center gap-4 flex-wrap mb-5" data-aos="fade-up" data-aos-delay="600">
-        <a href="https://discord.com/oauth2/authorize?client_id=1493293459514331326&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" class="btn btn-discord btn-lg px-5 py-3 rounded-pill">
-          <i class="bi bi-discord me-2 fs-5"></i> Convocar para o Discord
-        </a>
-        <a href="#manual" class="btn btn-forge btn-lg px-5 py-3 rounded-pill">
-          <i class="bi bi-book-half me-2 fs-5"></i> Ler o Manual
-        </a>
-      </div>
+<section class="section pt-0" id="comandos"><div class="container">
+ <div class="section-kicker">Manual de campo</div><h2 class="section-title">Comandos do Priston Forge</h2><div class="rpg-divider" style="margin-left:0"></div><p class="section-intro">Os 22 comandos Slash registrados no código da versão 4.1.2. Pesquise pelo nome ou filtre por categoria. Os comandos administrativos exigem permissões apropriadas no Discord.</p>
+ <div class="command-toolbar"><input id="commandSearch" type="search" placeholder="Buscar comando ou função..." aria-label="Buscar comando" class="flex-grow-1"><select id="commandFilter" aria-label="Filtrar categoria"><option value="all">Todas as categorias</option><option value="admin">Administração</option><option value="boss">Bosses</option><option value="relic">Relíquias</option><option value="character">Personagens e clã</option><option value="wiki">Enciclopédia</option></select></div>
+ <div class="row g-3" id="commandList">
+  <div class="col-md-6 col-lg-4 command-col" data-category="admin"><article class="command-item admin"><div class="cmd">/adm-configbot</div><p>Configura os canais operacionais, o servidor de jogo associado e o level cap do clã.</p><span class="tag">Administração</span></article></div>
+  <div class="col-md-6 col-lg-4 command-col" data-category="admin"><article class="command-item admin"><div class="cmd">/adm-autorole</div><p>Configura cargos automáticos de Membro, Classe e Tier, além da formatação de apelidos.</p><span class="tag">Administração</span></article></div>
+  <div class="col-md-6 col-lg-4 command-col" data-category="admin"><article class="command-item admin"><div class="cmd">/adm-chaos</div><p>Configura o aviso automático semanal da Chaos Arena, canal de publicação e antecedência.</p><span class="tag">Administração</span></article></div>
+  <div class="col-md-6 col-lg-4 command-col" data-category="admin"><article class="command-item admin"><div class="cmd">/adm-updateinfo</div><p>Solicita atualização de Bosses, itens e monstros, com prévia e confirmação antes de aplicar.</p><span class="tag">Administração</span></article></div>
+  <div class="col-md-6 col-lg-4 command-col" data-category="admin"><article class="command-item admin"><div class="cmd">/adm-levelcap</div><p>Atualiza o limite máximo de nível utilizado nas informações e barras de progresso.</p><span class="tag">Administração</span></article></div>
+  <div class="col-md-6 col-lg-4 command-col" data-category="admin"><article class="command-item admin"><div class="cmd">/adm-status</div><p>Exibe informações de saúde do sistema local e latência.</p><span class="tag">Administração</span></article></div>
+  <div class="col-md-6 col-lg-4 command-col" data-category="admin"><article class="command-item admin"><div class="cmd">/adm-statusjogo</div><p>Consulta o status atual dos subservidores do servidor de jogo configurado.</p><span class="tag">Administração</span></article></div>
+  <div class="col-md-6 col-lg-4 command-col" data-category="admin"><article class="command-item admin"><div class="cmd">/adm-clanstats</div><p>Apresenta estatísticas gerenciais dos membros registrados no clã.</p><span class="tag">Administração</span></article></div>
+  <div class="col-md-6 col-lg-4 command-col" data-category="boss"><article class="command-item"><div class="cmd">/boss-avisar</div><p>Ativa um alarme pessoal para um Boss escolhido.</p><span class="tag">Bosses</span></article></div>
+  <div class="col-md-6 col-lg-4 command-col" data-category="boss"><article class="command-item"><div class="cmd">/boss-atual</div><p>Lista os Bosses especiais previstos para nascer no horário atual.</p><span class="tag">Bosses</span></article></div>
+  <div class="col-md-6 col-lg-4 command-col" data-category="boss"><article class="command-item"><div class="cmd">/boss-time</div><p>Publica o painel de horários dos Bosses, organizado por subservidor.</p><span class="tag">Bosses</span></article></div>
+  <div class="col-md-6 col-lg-4 command-col" data-category="relic"><article class="command-item"><div class="cmd">/reliq-consulta</div><p>Consulta informações de uma relíquia do catálogo.</p><span class="tag">Relíquias</span></article></div>
+  <div class="col-md-6 col-lg-4 command-col" data-category="relic"><article class="command-item"><div class="cmd">/reliq-recomenda</div><p>Solicita recomendações de relíquias conforme modalidade e classe selecionadas.</p><span class="tag">Relíquias</span></article></div>
+  <div class="col-md-6 col-lg-4 command-col" data-category="relic"><article class="command-item"><div class="cmd">/reliq-buildboss</div><p>Consulta uma sugestão de configuração de relíquias para enfrentar um Boss.</p><span class="tag">Relíquias</span></article></div>
+  <div class="col-md-6 col-lg-4 command-col" data-category="character"><article class="command-item"><div class="cmd">/char-consulta</div><p>Consulta informações e ranking de um personagem pelo nick e servidor.</p><span class="tag">Personagens</span></article></div>
+  <div class="col-md-6 col-lg-4 command-col" data-category="character"><article class="command-item"><div class="cmd">/char-registro</div><p>Vincula o personagem do jogo ao usuário do Discord.</p><span class="tag">Personagens</span></article></div>
+  <div class="col-md-6 col-lg-4 command-col" data-category="character"><article class="command-item"><div class="cmd">/char-perfil</div><p>Exibe a Carteira de Aventureiro do personagem registrado.</p><span class="tag">Personagens</span></article></div>
+  <div class="col-md-6 col-lg-4 command-col" data-category="character"><article class="command-item"><div class="cmd">/clan-ranking</div><p>Apresenta o ranking dos membros registrados no clã.</p><span class="tag">Clã</span></article></div>
+  <div class="col-md-6 col-lg-4 command-col" data-category="wiki"><article class="command-item"><div class="cmd">/wiki-item</div><p>Pesquisa um item na enciclopédia e apresenta suas informações disponíveis.</p><span class="tag">Enciclopédia</span></article></div>
+  <div class="col-md-6 col-lg-4 command-col" data-category="wiki"><article class="command-item"><div class="cmd">/wiki-mob</div><p>Consulta informações de um monstro, incluindo drops e localização quando cadastrados.</p><span class="tag">Enciclopédia</span></article></div>
+  <div class="col-md-6 col-lg-4 command-col" data-category="wiki"><article class="command-item"><div class="cmd">/wiki-sheltons</div><p>Consulta os Sheltoms necessários para cada nível de Aging, do +1 ao +25.</p><span class="tag">Enciclopédia</span></article></div>
+  <div class="col-md-6 col-lg-4 command-col" data-category="admin"><article class="command-item admin"><div class="cmd">/bot-ajuda</div><p>Exibe o manual geral ou a ajuda específica de um comando.</p><span class="tag">Ajuda</span></article></div>
+ </div>
+ <p id="noCommands" class="text-muted text-center py-4 d-none">Nenhum comando corresponde à sua busca.</p>
+</div></section>
 
-      <!-- Prova Social / Estatísticas -->
-      <div class="stats-banner mx-auto shadow-lg" style="max-width: 850px;" data-aos="fade-up" data-aos-delay="900">
-        <div class="row text-center align-items-center">
-          <div class="col-4 stat-item border-end border-secondary border-opacity-25">
-            <h3 class="brand-font">+10</h3>
-            <p><i class="bi bi-shield-shaded text-light me-1"></i> Clãs de Elite</p>
-          </div>
-          <div class="col-4 stat-item border-end border-secondary border-opacity-25">
-            <h3 class="brand-font">24/7</h3>
-            <p><i class="bi bi-eye-fill text-warning me-1"></i> Monitoramento</p>
-          </div>
-          <div class="col-4 stat-item">
-            <h3 class="brand-font">16</h3>
-            <p><i class="bi bi-fire text-danger me-1"></i> Bosses Auditados</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="section pt-0" id="bosses"><div class="container">
+ <div class="section-kicker">Rastreamento de alvos</div><h2 class="section-title">Catálogo-base de Bosses</h2><div class="rpg-divider" style="margin-left:0"></div><p class="section-intro mb-4">A tabela abaixo reproduz os dados padrão encontrados no scraper da versão 4.1.2. Os horários são janelas de referência no formato HH:xx; o painel do bot organiza a consulta por subservidor.</p>
+ <div class="table-shell"><div class="table-responsive"><table class="table table-hover align-middle"><thead><tr><th>Boss</th><th>Nível</th><th>Mapa</th><th>Horários de referência</th></tr></thead><tbody>
+  <tr><td>Babel (I1)</td><td>105</td><td>Estrada de Ferro do Caos</td><td>00 · 03 · 06 · 09 · 12 · 15 · 18 · 21</td></tr>
+  <tr><td>Babel (I2)</td><td>105</td><td>Coração de Perum</td><td>01 · 04 · 07 · 10 · 13 · 16 · 19 · 22</td></tr>
+  <tr><td>Fúria</td><td>105</td><td>Templo Maldito – 3º Andar</td><td>02 · 05 · 08 · 11 · 14 · 17 · 20 · 23</td></tr>
+  <tr><td>Valento</td><td>110</td><td>Vale Gallubia</td><td>01 · 05 · 09 · 13 · 17 · 21</td></tr>
+  <tr><td>Kelvezu</td><td>115</td><td>Covil do Kelvezu</td><td>01 · 07 · 13 · 19</td></tr>
+  <tr><td>Mokova</td><td>120</td><td>Templo Perdido</td><td>02 · 08 · 14 · 20</td></tr>
+  <tr><td>Shy</td><td>125</td><td>Torre Sem Fim – 3º Andar</td><td>07 · 15 · 23</td></tr>
+  <tr><td>Tulla</td><td>130</td><td>Mina de Gelo – 1º Andar</td><td>04 · 12 · 20</td></tr>
+  <tr><td>Draxos</td><td>135</td><td>Laboratório Secreto</td><td>09 · 19</td></tr>
+  <tr><td>Greedy</td><td>140</td><td>Arma Antiga</td><td>10 · 21</td></tr>
+  <tr><td>Espectro do Midranda</td><td>150</td><td>Estrada Sombria</td><td>11 · 19</td></tr>
+  <tr><td>Dragão de Snowstorm</td><td>160</td><td>Abismo do Mar Congelado</td><td>11 · 22</td></tr>
+  <tr><td>Yagditha</td><td>160</td><td>Abismo do Mar</td><td>04 · 10 · 16 · 22</td></tr>
+  <tr><td>Midranda Ressurgido</td><td>180</td><td>Santuário do Abismo</td><td>19</td></tr>
+  <tr><td>Dama Flamejante</td><td>190</td><td>Coração de Fogo</td><td>22 · 23</td></tr>
+ </tbody></table></div></div>
+ <div class="callout mt-3"><div class="d-flex gap-3"><i class="bi bi-info-circle-fill text-gold fs-4"></i><div><strong>Sobre os horários</strong><p class="text-muted mb-0 small">Esta é a lista padrão de referência embarcada no scraper. A disponibilidade, os dados ativos e a apresentação final podem depender da atualização da base e da configuração do servidor. Consulte <code>/boss-atual</code> e <code>/boss-time</code> no Discord para as informações operacionais.</p></div></div></div>
+</div></section>
 
-  <!-- Seção de Recursos -->
-  <section id="recursos" class="py-5" style="position: relative; z-index: 2;">
-    <div class="container py-5">
-      <div class="text-center mb-5" data-aos="fade-up">
-        <h2 class="fw-bold fs-1">FORJADO PARA A <span class="text-gradient">ELITE</span></h2>
-        <div class="rpg-divider"></div>
-        <p class="text-secondary fs-5">Arquitetura em nuvem com cache em RAM, gestão automatizada e proteção inteligente.</p>
-      </div>
+<section class="section pt-0" id="reliquias"><div class="container">
+ <div class="row align-items-center g-4">
+  <div class="col-lg-5"><div class="section-kicker">Equipamento e estratégia</div><h2 class="section-title">Relíquias: monte sua estratégia</h2><div class="rpg-divider" style="margin-left:0"></div><p class="section-intro">O módulo de relíquias amplia o Priston Forge para além da administração do clã. Consulte o catálogo, peça recomendações e explore sugestões de builds orientadas a Bosses.</p><div class="d-flex flex-wrap gap-2 mt-4"><span class="pill">Consulta</span><span class="pill">Recomendação</span><span class="pill">Build para Boss</span></div></div>
+  <div class="col-lg-7"><div class="row g-3">
+   <div class="col-md-4"><div class="card-forge"><div class="icon-box"><i class="bi bi-search"></i></div><h3>/reliq-consulta</h3><p>Encontre informações da relíquia desejada.</p></div></div>
+   <div class="col-md-4"><div class="card-forge"><div class="icon-box"><i class="bi bi-stars"></i></div><h3>/reliq-recomenda</h3><p>Receba recomendações por modalidade e classe.</p></div></div>
+   <div class="col-md-4"><div class="card-forge"><div class="icon-box"><i class="bi bi-crosshair"></i></div><h3>/reliq-buildboss</h3><p>Consulte sugestões voltadas a um Boss específico.</p></div></div>
+  </div></div>
+ </div>
+</div></section>
 
-      <div class="row g-4">
-        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-          <div class="glass-card">
-            <div class="feature-icon"><i class="bi bi-crosshair"></i></div>
-            <h4 class="fw-bold text-white mb-3">Radar de Bosses</h4>
-            <p class="text-secondary small mb-0">Monitoramento cirúrgico dos minutos dinâmicos (Alfa a Zeta) cruzados com a tabela oficial de Bosses da Zenit.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-          <div class="glass-card">
-            <div class="feature-icon"><i class="bi bi-person-badge-fill"></i></div>
-            <h4 class="fw-bold text-white mb-3">Carteira &amp; Auto-Role</h4>
-            <p class="text-secondary small mb-0">Valide o personagem no <code>/registrar</code> e entregue automaticamente o cargo de Membro, Classe, Tier e apelido limpo <code>[SIGLA] Nick</code> — com separadores e dispensa inteligente de Staff.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
-          <div class="glass-card">
-            <div class="feature-icon"><i class="bi bi-trophy"></i></div>
-            <h4 class="fw-bold text-white mb-3">Hall da Fama</h4>
-            <p class="text-secondary small mb-0">Crie competitividade saudável! Ranking interno automático com o Top 10 dos membros mais fortes do clã.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
-          <div class="glass-card">
-            <div class="feature-icon"><i class="bi bi-bell-fill"></i></div>
-            <h4 class="fw-bold text-white mb-3">Alertas &amp; Chaos Arena</h4>
-            <p class="text-secondary small mb-0">Alarmes privados (DM) 10 min antes do seu Boss favorito e convocação automática com <code>@everyone</code> às sextas antes da Chaos Arena (21h).</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
-          <div class="glass-card">
-            <div class="feature-icon"><i class="bi bi-gem"></i></div>
-            <h4 class="fw-bold text-white mb-3">Drops &amp; Forja de Aging</h4>
-            <p class="text-secondary small mb-0">Enciclopédia de drops do Endgame (Abissais e Verthex) e tabela interativa de Sheltoms necessários do Aging +1 ao +25.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="600">
-          <div class="glass-card">
-            <div class="feature-icon"><i class="bi bi-shield-lock-fill"></i></div>
-            <h4 class="fw-bold text-white mb-3">Velocidade &amp; Anti-Ban</h4>
-            <p class="text-secondary small mb-0">Autocompletar instantâneo via cache em RAM, trava de segurança backend para Admins e requisições deduplicadas contra bloqueios.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="section pt-0" id="administracao"><div class="container">
+ <div class="text-center mb-5"><div class="section-kicker">Controle do clã</div><h2 class="section-title">Configuração e operação</h2><p class="section-intro mx-auto">O Priston Forge possui ferramentas administrativas para adaptar os recursos ao funcionamento de cada comunidade.</p></div>
+ <div class="row g-3">
+  <div class="col-md-6"><div class="card-forge"><h3><i class="bi bi-sliders text-orange me-2"></i>Configuração inicial</h3><p>Use <code>/adm-configbot</code> para definir os canais de horários, alertas e relatórios administrativos, selecionar o servidor de jogo e informar o level cap.</p></div></div>
+  <div class="col-md-6"><div class="card-forge"><h3><i class="bi bi-person-gear text-orange me-2"></i>Automação de cargos</h3><p>Use <code>/adm-autorole</code> para configurar a atribuição automática de cargos de membro, classe e tier e a formatação de apelidos, conforme as opções disponíveis.</p></div></div>
+  <div class="col-md-6"><div class="card-forge"><h3><i class="bi bi-arrow-repeat text-orange me-2"></i>Atualização da enciclopédia</h3><p>Use <code>/adm-updateinfo</code> para escolher o catálogo completo ou uma categoria. O fluxo prevê visualização prévia e confirmação antes da atualização.</p></div></div>
+  <div class="col-md-6"><div class="card-forge"><h3><i class="bi bi-calendar-event text-orange me-2"></i>Chaos Arena</h3><p>Use <code>/adm-chaos</code> para configurar o canal, a antecedência e a ativação do aviso semanal da Chaos Arena.</p></div></div>
+ </div>
+</div></section>
 
-  <!-- Seção Manual Oficial -->
-  <section id="manual" class="py-5" style="position: relative; z-index: 2;">
-    <div class="container py-5">
-      <div class="text-center mb-5" data-aos="fade-up">
-        <h2 class="fw-bold fs-1">📚 MANUSCRITOS DA <span class="text-gradient">FORJA</span></h2>
-        <div class="rpg-divider"></div>
-        <p class="text-secondary fs-5">Digite <code>/</code> no chat do Discord e deixe o bot fazer o trabalho duro.</p>
-      </div>
+<section class="section pt-0" id="instalacao"><div class="container">
+ <div class="callout p-4 p-lg-5"><div class="row align-items-center g-4"><div class="col-lg-8"><div class="section-kicker">Prepare seu servidor</div><h2 class="section-title mb-2">Leve a Forja para o seu Discord</h2><div class="rpg-divider" style="margin-left:0"></div><p class="section-intro mb-0">Adicione o bot, conceda as permissões solicitadas e peça a um administrador para realizar a configuração inicial. Depois, consulte <code>/bot-ajuda</code> para acessar o manual dentro do Discord.</p></div><div class="col-lg-4 text-lg-end"><a class="btn btn-forge btn-lg" href="https://discord.com/oauth2/authorize?client_id=1493293459514331326&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener"><i class="bi bi-discord me-2"></i>Adicionar bot</a></div></div></div>
+ <div class="row g-4 mt-3">
+  <div class="col-md-4"><div class="step"><div class="step-num">1</div><div><strong>Adicione o bot</strong><p class="small text-muted mb-0">Use o convite oficial e selecione o servidor Discord desejado.</p></div></div></div>
+  <div class="col-md-4"><div class="step"><div class="step-num">2</div><div><strong>Configure os canais</strong><p class="small text-muted mb-0">Um administrador executa <code>/adm-configbot</code> e define as opções iniciais.</p></div></div></div>
+  <div class="col-md-4"><div class="step"><div class="step-num">3</div><div><strong>Consulte o manual</strong><p class="small text-muted mb-0">Execute <code>/bot-ajuda</code> para descobrir os comandos e começar a usar os recursos.</p></div></div></div>
+ </div>
+</div></section>
+</main>
 
-      <!-- Categoria 1 -->
-      <div class="mb-5" data-aos="fade-up">
-        <h3 class="mb-4 d-flex align-items-center gap-3" style="color: var(--forge-gold); text-shadow: 0 0 15px rgba(255,215,0,0.3);">
-          <i class="bi bi-person-vcard-fill fs-2"></i> 1. O SEU PERSONAGEM E RANKING
-        </h3>
+<footer><div class="container"><div class="row g-4 align-items-center"><div class="col-md-7"><div class="brand fw-bold fs-4 text-white">PRISTON<span class="text-orange">FORGE</span></div><p class="small mt-2 mb-1">Gestão, inteligência e conhecimento para Priston Tale Brasil.</p><p class="small mb-0">Desenvolvido por <strong class="text-light">fromacedo</strong>.</p></div><div class="col-md-5 text-md-end"><a class="me-3" href="https://github.com/fromacedo/pristonforge" target="_blank" rel="noopener"><i class="bi bi-github me-1"></i>GitHub</a><a href="https://discord.com/oauth2/authorize?client_id=1493293459514331326&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener"><i class="bi bi-discord me-1"></i>Adicionar ao Discord</a></div></div><hr class="border-secondary opacity-25 my-4"><div class="d-flex flex-wrap justify-content-between gap-2 small"><span>© 2026 Priston Forge. Todos os direitos reservados.</span><span>Versão do código documentada: 4.1.2</span></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const search=document.getElementById('commandSearch'),filter=document.getElementById('commandFilter'),items=[...document.querySelectorAll('.command-col')],empty=document.getElementById('noCommands');
+function filterCommands(){const q=search.value.trim().toLocaleLowerCase('pt-BR'),cat=filter.value;let shown=0;items.forEach(el=>{const text=el.innerText.toLocaleLowerCase('pt-BR');const matchText=!q||text.includes(q);const matchCat=cat==='all'||el.dataset.category===cat;const visible=matchText&&matchCat;el.classList.toggle('d-none',!visible);if(visible)shown++});empty.classList.toggle('d-none',shown!==0)}
+search.addEventListener('input',filterCommands);filter.addEventListener('change',filterCommands);
+document.querySelectorAll('#navMain a').forEach(a=>a.addEventListener('click',()=>{const nav=document.getElementById('navMain');if(nav.classList.contains('show'))bootstrap.Collapse.getOrCreateInstance(nav).hide()}));
+</script>
 
-        <div class="command-card gold-border">
-          <div class="mb-3">
-            <span class="cmd-badge" style="color:var(--forge-gold); border-color:var(--forge-gold); background:rgba(255,215,0,0.15)">/registrar</span>
-            <span class="param-badge">nick: [SeuNick]</span>
-            <span class="param-badge">servidor: [SeuServidor]</span>
-          </div>
-          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Vincula permanentemente o seu personagem da Zenit à sua conta do Discord (e entrega automaticamente seus cargos de Membro, Classe e Tier se o Auto-Role estiver ativo — dispensando o cargo de Membro para quem já possui permissões de Staff).</p>
-        </div>
-
-        <div class="command-card gold-border">
-          <div class="mb-3">
-            <span class="cmd-badge" style="color:var(--forge-gold); border-color:var(--forge-gold); background:rgba(255,215,0,0.15)">/perfil</span>
-          </div>
-          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Exibe instantaneamente a sua Carteira de Aventureiro (Level, Classe, Barra de Progresso e Tier) e sincroniza seus cargos ao subir de nível.</p>
-        </div>
-
-        <div class="command-card gold-border">
-          <div class="mb-3">
-            <span class="cmd-badge" style="color:var(--forge-gold); border-color:var(--forge-gold); background:rgba(255,215,0,0.15)">/topclan</span>
-          </div>
-          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Exibe o cobiçado Hall da Fama do servidor com o Top 10 dos membros.</p>
-        </div>
-
-        <div class="command-card gold-border">
-          <div class="mb-3">
-            <span class="cmd-badge" style="color:var(--forge-gold); border-color:var(--forge-gold); background:rgba(255,215,0,0.15)">/consultar</span>
-            <span class="param-badge">nick: [Nick]</span>
-            <span class="param-badge">servidor: [Servidor]</span>
-          </div>
-          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Espionagem Global. Pesquisa o ranking de qualquer jogador da Zenit na hora.</p>
-        </div>
-      </div>
-
-      <!-- Categoria 2 -->
-      <div class="mb-5" data-aos="fade-up">
-        <h3 class="mb-4 d-flex align-items-center gap-3" style="color: var(--forge-primary); text-shadow: 0 0 15px rgba(255,69,0,0.3);">
-          <i class="bi bi-fire fs-2"></i> 2. CAÇADA, BOSSES &amp; FORJA
-        </h3>
-
-        <div class="command-card">
-          <div class="mb-3"><span class="cmd-badge">/bossatual</span></div>
-          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Lista todos os Bosses Especiais previstos para nascer na <strong>hora exata atual</strong>.</p>
-        </div>
-
-        <div class="command-card">
-          <div class="mb-3"><span class="cmd-badge">/timeboss</span></div>
-          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Envia no canal oficial o painel tático completo com os minutos (Alfa a Zeta) do dia.</p>
-        </div>
-
-        <div class="command-card">
-          <div class="mb-3"><span class="cmd-badge">/avisar</span> <span class="param-badge">boss: [Nome]</span></div>
-          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Configura um alarme DM furtivo para garantir que nunca mais perde um drop épico.</p>
-        </div>
-
-        <div class="command-card">
-          <div class="mb-3">
-            <span class="cmd-badge">/drop</span> 
-            <span class="param-badge">item: [Nome]</span> 
-            <span class="param-badge">monstro: [Nome]</span>
-          </div>
-          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Consulta o bestiário e a enciclopédia de itens do Endgame com autocompletar instantâneo.</p>
-        </div>
-
-        <div class="command-card">
-          <div class="mb-3">
-            <span class="cmd-badge">/sheltons</span> 
-            <span class="param-badge">nivel: [1 a 25]</span>
-          </div>
-          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Exibe a lista exata de <strong>Sheltoms</strong> (Fadeo a Veritas), chance de falha, nível requerido e custo adicional para qualquer Aging do +1 ao +25 — com botões para avançar e voltar níveis.</p>
-        </div>
-      </div>
-
-      <!-- Categoria 3 -->
-      <div class="mb-5" data-aos="fade-up">
-        <h3 class="mb-4 d-flex align-items-center gap-3 text-info" style="text-shadow: 0 0 15px rgba(0, 180, 216, 0.3);">
-          <i class="bi bi-gear-wide-connected fs-2"></i> 3. ADMINISTRAÇÃO (Líderes)
-        </h3>
-
-        <div class="command-card admin-border">
-          <div class="mb-3">
-            <span class="cmd-badge text-info border-info bg-info bg-opacity-10">/config</span>
-            <span class="param-badge">canal: [Canal]</span>
-            <span class="param-badge">servidor: [Servidor]</span>
-            <span class="param-badge">level_cap: [Opcional]</span>
-          </div>
-          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Lança as fundações. Configura o servidor principal, canal de auto-postagem e sincroniza Bosses.</p>
-        </div>
-
-        <div class="command-card admin-border">
-          <div class="mb-3">
-            <span class="cmd-badge text-info border-info bg-info bg-opacity-10">/configautorole</span>
-            <span class="param-badge">ativo: [Sim/Não]</span>
-            <span class="param-badge">cargo_membro: [Cargo]</span>
-            <span class="param-badge">alterar_apelido: [Sim/Não]</span>
-            <span class="param-badge">criar_cargos: [Sim/Não]</span>
-          </div>
-          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Ativa a gestão automática de cargos! Vincula o cargo de Membro do seu clã (com dispensa inteligente para quem possui cargos de Staff), audita os cargos de <strong>11 Classes</strong>, <strong>5 Tiers</strong> e <strong>Separadores (#0f0e0e)</strong>, formata apelidos limpos como <code>[SIGLA] Nick</code> e, com <code>criar_cargos: Sim</code>, abre uma prévia detalhada com botão para criar cargos ausentes com permissões limpas.</p>
-        </div>
-
-        <div class="command-card admin-border">
-          <div class="mb-3">
-            <span class="cmd-badge text-info border-info bg-info bg-opacity-10">/configchaos</span>
-            <span class="param-badge">canal: [Canal]</span>
-            <span class="param-badge">antecedencia: [1-180 min]</span>
-            <span class="param-badge">ativo: [Sim/Não]</span>
-          </div>
-          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Agenda a convocação semanal com <code>@everyone</code> toda sexta-feira antes da <strong>Chaos Arena (21h00)</strong>, incluindo regras dos 9 rounds e recompensa da Caixa da Glória.</p>
-        </div>
-
-        <div class="command-card admin-border">
-          <div class="mb-3">
-            <span class="cmd-badge text-info border-info bg-info bg-opacity-10">/levelcap</span>
-            <span class="param-badge">cap: [Nível]</span>
-          </div>
-          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Atualiza o limite de Nível Máximo (Level Cap) para recalibrar as barras de progresso do clã.</p>
-        </div>
-
-        <div class="command-card admin-border">
-          <div class="mb-3"><span class="cmd-badge text-info border-info bg-info bg-opacity-10">/configdrops</span></div>
-          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Popula a base de dados interna com a enciclopédia oficial de Itens e Monstros do BPT.</p>
-        </div>
-
-        <div class="command-card admin-border">
-          <div class="mb-3"><span class="cmd-badge text-info border-info bg-info bg-opacity-10">/status</span></div>
-          <p class="mb-1 text-light fs-5"><strong>O que faz:</strong> Exibe a saúde da rede, status do Auto-Role e Chaos Arena, cache em RAM, uptime e ping da API do Discord.</p>
-        </div>
-      </div>
-
-      <!-- Dica de Ouro -->
-      <div class="golden-tip shadow-lg" data-aos="zoom-in" data-aos-duration="1000">
-        <div class="row align-items-center">
-          <div class="col-lg-7 mb-4 mb-lg-0">
-            <h4 class="fw-bold text-warning mb-3 brand-font"><i class="bi bi-lightbulb-fill me-2"></i>ARTEFATO INTERATIVO</h4>
-            <p class="mb-0 text-light fs-6" style="line-height: 1.6;">
-              O PristonForge elimina a necessidade de floodar comandos! Nossos cards geram <strong>Botões Inteligentes</strong> diretamente no Discord. Jogue pelo celular ou PC clicando sem esforço:
-            </p>
-          </div>
-          <div class="col-lg-5 d-flex flex-column gap-3 justify-content-lg-end">
-            <span class="discord-btn justify-content-center py-2"><i class="bi bi-arrow-repeat fs-5"></i> Atualizar Seu Personagem</span>
-            <span class="discord-btn discord-btn-secondary justify-content-center py-2"><i class="bi bi-trophy fs-5"></i> Atualizar Painel Local do Clã</span>
-            <span class="discord-btn justify-content-center py-2"><i class="bi bi-alarm fs-5"></i> Cartão: Boss da Hora Exata</span>
-            <span class="discord-btn discord-btn-secondary justify-content-center py-2"><i class="bi bi-gem fs-5"></i> Navegar Níveis de Aging (+1 ao +25)</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Seção Tabela de Bosses -->
-  <section id="bosses" class="py-5" style="position: relative; z-index: 2;">
-    <div class="container py-5">
-      <div class="text-center mb-5" data-aos="fade-up">
-        <h2 class="fw-bold fs-1">🛡️ BASE DE BOSSES <span class="text-gradient">OFICIAL</span></h2>
-        <div class="rpg-divider"></div>
-        <p class="text-secondary fs-5">Matriz de caçada integrada no núcleo do bot, 100% auditada com a Wiki da Zenit.</p>
-      </div>
-
-      <div class="table-container mb-5" data-aos="fade-up" data-aos-delay="200">
-        <table class="table table-dark table-hover align-middle">
-          <thead>
-            <tr>
-              <th class="py-4 px-4"><i class="bi bi-emoji-dizzy me-2"></i> Boss Especial</th>
-              <th class="py-4 px-4"><i class="bi bi-star-fill me-2"></i> Nível</th>
-              <th class="py-4 px-4"><i class="bi bi-map-fill me-2"></i> Mapa Oficial</th>
-              <th class="py-4 px-4"><i class="bi bi-clock-history me-2"></i> Janelas de Nascimento</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="fw-bold text-warning px-4 py-3">Babel (I1 e I2)</td>
-              <td class="px-4"><span class="badge bg-secondary fs-6">105</span></td>
-              <td class="px-4 text-light">EFC / Coração de Perum</td>
-              <td class="px-4"><code class="bg-black text-warning p-2 rounded border border-secondary border-opacity-25">Múltiplos Diários</code></td>
-            </tr>
-            <tr>
-              <td class="fw-bold text-warning px-4 py-3">Fúria</td>
-              <td class="px-4"><span class="badge bg-secondary fs-6">105</span></td>
-              <td class="px-4 text-light">Templo Maldito - 3º Andar</td>
-              <td class="px-4"><code class="bg-black text-warning p-2 rounded border border-secondary border-opacity-25">02, 05, 08, 11, 14, 17, 20, 23</code></td>
-            </tr>
-            <tr>
-              <td class="fw-bold text-warning px-4 py-3">Valento</td>
-              <td class="px-4"><span class="badge bg-secondary fs-6">110</span></td>
-              <td class="px-4 text-light">Vale Gallubia</td>
-              <td class="px-4"><code class="bg-black text-warning p-2 rounded border border-secondary border-opacity-25">01, 05, 09, 13, 17, 21</code></td>
-            </tr>
-            <tr>
-              <td class="fw-bold text-warning px-4 py-3">Kelvezu</td>
-              <td class="px-4"><span class="badge bg-secondary fs-6">115</span></td>
-              <td class="px-4 text-light">Covil do Kelvezu</td>
-              <td class="px-4"><code class="bg-black text-warning p-2 rounded border border-secondary border-opacity-25">01, 07, 13, 19</code></td>
-            </tr>
-            <tr>
-              <td class="fw-bold text-warning px-4 py-3">Mokova</td>
-              <td class="px-4"><span class="badge bg-secondary fs-6">120</span></td>
-              <td class="px-4 text-light">Templo Perdido</td>
-              <td class="px-4"><code class="bg-black text-warning p-2 rounded border border-secondary border-opacity-25">02, 08, 14, 20</code></td>
-            </tr>
-            <tr>
-              <td class="fw-bold text-warning px-4 py-3">Shy</td>
-              <td class="px-4"><span class="badge bg-secondary fs-6">125</span></td>
-              <td class="px-4 text-light">Torre Sem Fim - 3º Andar</td>
-              <td class="px-4"><code class="bg-black text-warning p-2 rounded border border-secondary border-opacity-25">07, 15, 23</code></td>
-            </tr>
-            <tr>
-              <td class="fw-bold text-warning px-4 py-3">Tulla</td>
-              <td class="px-4"><span class="badge bg-secondary fs-6">130</span></td>
-              <td class="px-4 text-light">Mina de Gelo - 1º Andar</td>
-              <td class="px-4"><code class="bg-black text-warning p-2 rounded border border-secondary border-opacity-25">04, 12, 20</code></td>
-            </tr>
-            <tr>
-              <td class="fw-bold text-warning px-4 py-3">Draxos</td>
-              <td class="px-4"><span class="badge bg-secondary fs-6">135</span></td>
-              <td class="px-4 text-light">Laboratório Secreto</td>
-              <td class="px-4"><code class="bg-black text-warning p-2 rounded border border-secondary border-opacity-25">09, 19</code></td>
-            </tr>
-            <tr>
-              <td class="fw-bold text-warning px-4 py-3">Greedy</td>
-              <td class="px-4"><span class="badge bg-secondary fs-6">140</span></td>
-              <td class="px-4 text-light">Arma Antiga</td>
-              <td class="px-4"><code class="bg-black text-warning p-2 rounded border border-secondary border-opacity-25">10, 21</code></td>
-            </tr>
-            <tr>
-              <td class="fw-bold text-warning px-4 py-3">Espectro do Midranda</td>
-              <td class="px-4"><span class="badge bg-secondary fs-6">150</span></td>
-              <td class="px-4 text-light">Estrada Sombria</td>
-              <td class="px-4"><code class="bg-black text-warning p-2 rounded border border-secondary border-opacity-25">11:xx, 19:xx</code></td>
-            </tr>
-            <tr>
-              <td class="fw-bold text-warning px-4 py-3">Dragão de Snowstorm</td>
-              <td class="px-4"><span class="badge bg-secondary fs-6">160</span></td>
-              <td class="px-4 text-light">Abismo Congelado</td>
-              <td class="px-4"><code class="bg-black text-warning p-2 rounded border border-secondary border-opacity-25">11:xx, 22:xx</code></td>
-            </tr>
-            <tr>
-              <td class="fw-bold text-warning px-4 py-3">Midranda Ressurgido</td>
-              <td class="px-4"><span class="badge bg-danger fs-6 border border-danger">180</span></td>
-              <td class="px-4 text-light">Santuário do Abismo</td>
-              <td class="px-4"><code class="bg-black text-warning p-2 rounded border border-secondary border-opacity-25">19:xx</code></td>
-            </tr>
-            <tr>
-              <td class="fw-bold text-warning px-4 py-3">Dama Flamejante</td>
-              <td class="px-4"><span class="badge bg-danger fs-6 border border-danger">190</span></td>
-              <td class="px-4 text-light">Coração de Fogo</td>
-              <td class="px-4"><code class="bg-black text-warning p-2 rounded border border-secondary border-opacity-25">22:xx, 23:xx</code></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Call to Action -->
-      <div class="cta-box text-center" data-aos="zoom-in" data-aos-duration="1000">
-        <h2 class="brand-font fw-bold mb-4 text-white">PRONTO PARA DOMINAR O BPT?</h2>
-        <p class="text-light fs-5 mb-5 mx-auto" style="max-width: 650px;">
-          Junte-se à elite. Instale o <strong>PristonForge</strong> no servidor do seu clã agora mesmo e ganhe a vantagem tática suprema em menos de 1 minuto.
-        </p>
-        <a href="https://discord.com/oauth2/authorize?client_id=1493293459514331326&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" class="btn btn-discord btn-lg rounded-pill px-5 py-3 fs-5">
-          <i class="bi bi-discord me-2"></i> Invocar PristonForge
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Rodapé -->
-  <footer class="text-center">
-    <div class="container">
-      <img src="./logo.jpg" alt="Logo" width="64" height="64" class="rounded-circle mb-4 border border-warning shadow-lg" style="animation: forgePulse 4s infinite;">
-      <h3 class="brand-font fw-bold mb-2">PRISTON<span class="text-gradient">FORGE</span></h3>
-      <p class="text-secondary mb-3">Desenvolvido com Node.js, Discord.js, Puppeteer e MongoDB.</p>
-      <p class="text-light fs-5 mb-4">Arquitetado por <strong class="text-warning">fromacedo</strong></p>
-      <div class="rpg-divider" style="width: 60px;"></div>
-      <p class="text-secondary small mb-0">&copy; 2026 PristonForge. Todos os direitos reservados.</p>
-    </div>
-  </footer>
-
-  <!-- Bibliotecas JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  
-  <!-- Inicialização do AOS e Motor de Partículas -->
-  <script>
-    AOS.init({ once: true, offset: 50 });
-
-    const canvas = document.getElementById('forge-particles');
-    const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    
-    let particlesArray = [];
-    class Particle {
-        constructor() {
-            this.x = Math.random() * canvas.width;
-            this.y = canvas.height + Math.random() * 100;
-            this.size = Math.random() * 3 + 1;
-            this.speedX = Math.random() * 1.5 - 0.75;
-            this.speedY = Math.random() * -2 - 1; 
-            this.color = `rgba(255, ${Math.random() * 100 + 100}, 0, ${Math.random() * 0.7 + 0.1})`;
-        }
-        update() {
-            this.x += this.speedX;
-            this.y += this.speedY;
-            if (this.size > 0.1) this.size -= 0.015; 
-            if (this.y < 0 || this.size <= 0.1) {
-                this.y = canvas.height + 50;
-                this.x = Math.random() * canvas.width;
-                this.size = Math.random() * 3 + 1;
-            }
-        }
-        draw() {
-            ctx.fillStyle = this.color;
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            ctx.fill();
-        }
-    }
-    
-    function init() {
-        particlesArray = [];
-        const numberOfParticles = window.innerWidth < 768 ? 40 : 100; 
-        for (let i = 0; i < numberOfParticles; i++) {
-            particlesArray.push(new Particle());
-        }
-    }
-    
-    function animate() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (let i = 0; i < particlesArray.length; i++) {
-            particlesArray[i].update();
-            particlesArray[i].draw();
-        }
-        requestAnimationFrame(animate);
-    }
-    
-    init();
-    animate();
-    
-    window.addEventListener('resize', () => {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        init();
-    });
-  </script>
-</body>
-</html>
+<script>
+(() => {
+ const canvas=document.getElementById('forge-particles');
+ if(!canvas) return;
+ const ctx=canvas.getContext('2d');
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let particles=[],w=0,h=0,raf=0;
+ const resize=()=>{const dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);particles=Array.from({length:w<768?38:95},()=>makeParticle(true));};
+ function makeParticle(initial=false){return{x:Math.random()*w,y:initial?Math.random()*h:h+Math.random()*80,r:.6+Math.random()*2.1,vx:(Math.random()-.5)*.42,vy:-.35-Math.random()*.95,a:.18+Math.random()*.55,life:0,max:180+Math.random()*240};}
+ function draw(){ctx.clearRect(0,0,w,h);for(let i=0;i<particles.length;i++){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.life++;const fade=Math.min(1,p.life/25,(p.max-p.life)/35);ctx.beginPath();ctx.fillStyle=`rgba(255,${125+Math.floor(p.a*90)},35,${Math.max(0,p.a*fade)})`;ctx.shadowBlur=9;ctx.shadowColor='rgba(255,90,20,.55)';ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();if(p.y<-10||p.life>p.max)particles[i]=makeParticle();}ctx.shadowBlur=0;if(!reduce)raf=requestAnimationFrame(draw);}
+ resize();draw();window.addEventListener('resize',()=>{cancelAnimationFrame(raf);resize();draw();},{passive:true});
+})();
+</script>
+</body></html>
